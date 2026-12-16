@@ -64,8 +64,10 @@ init
 		vars.Helper["unlocks"] = mono.Make<long>(crm, "Unlocks");
 		//vars.Helper["currentLevel] = mono.Make<string>(crm, "CurrentLevel"); // What is the correct way to get this?
 		
-		var ctt = mono["Constance.Core", "ConTimeTicker"];
-        vars.Helper["speedrunCompleted"] = mono.Make<bool>(ctt, "_speedrunCompleted");
+		//var ctt = mono["Constance.Core", "ConTimeTicker"];
+        //vars.Helper["speedrunCompleted"] = mono.Make<bool>(ctt, "_speedrunCompleted");
+
+		vars.Helper["gameFinished"] = mono.Make<int>(crm, "_gameFinished");
 		
         return true;
     });
@@ -95,9 +97,7 @@ split
 		(settings["tear2"]    && unlocked == 0x4000) | // Tear Vaults	16384
 		(settings["tear4"]    && unlocked == 0x8000) | // Tear Carnival	32768
 		//settings["Transition (Any)"] && current.currentLevel != old.currentLevel |
-		current.speedrunCompleted;
-
-	//return current.speedrunCompleted;
+		(current.gameFinished == 1 && old.gameFinished != 1);
 }
 
 gameTime
